@@ -39,10 +39,10 @@ function SuspendedUntilCell({ value }: { value: string | null }) {
   const expired = new Date(value) < new Date()
   return (
     <div>
-      <div style={{ color: expired ? 'var(--muted)' : '#ef4444', fontSize: '0.82rem' }}>
+      <div style={{ color: expired ? 'var(--color-muted)' : 'var(--color-error-text)', fontSize: '0.95rem' }}>
         {formatDateTime(value)}
       </div>
-      {expired && <div className="td-muted" style={{ fontSize: '0.7rem' }}>Expirada</div>}
+      {expired && <div className="td-muted" style={{ fontSize: '0.875rem' }}>Expirada</div>}
     </div>
   )
 }
@@ -116,7 +116,6 @@ export default function PenaltiesPage() {
     <AdminLayout>
       <div className="adm-header">
         <div>
-          <div className="adm-header-tag">Gestión</div>
           <h1 className="adm-header-title">Penalidades</h1>
         </div>
       </div>
@@ -130,12 +129,12 @@ export default function PenaltiesPage() {
         </div>
         <div className="metric-card">
           <div className="metric-label">Activas</div>
-          <div className="metric-value" style={{ color: '#ef4444' }}>{activeCount}</div>
+          <div className="metric-value" style={{ color: 'var(--color-error-text)' }}>{activeCount}</div>
           <div className="metric-sub">afiliados suspendidos</div>
         </div>
         <div className="metric-card">
           <div className="metric-label">Expiradas</div>
-          <div className="metric-value" style={{ color: 'var(--muted)' }}>{expiredCount}</div>
+          <div className="metric-value" style={{ color: 'var(--color-muted)' }}>{expiredCount}</div>
           <div className="metric-sub">suspensiones vencidas</div>
         </div>
       </div>
@@ -172,7 +171,7 @@ export default function PenaltiesPage() {
           columns={[
             {
               key: 'affiliate',
-              header: <span onClick={() => handleSort('affiliateName')} style={{ cursor: 'pointer' }}>Afiliado <SortIcon col="affiliateName" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('affiliateName')}>Afiliado <SortIcon col="affiliateName" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: p => (
                 <>
                   <div>{p.affiliateName}</div>
@@ -187,17 +186,17 @@ export default function PenaltiesPage() {
             },
             {
               key: 'appliedAt',
-              header: <span onClick={() => handleSort('appliedAt')} style={{ cursor: 'pointer' }}>Aplicada <SortIcon col="appliedAt" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('appliedAt')}>Aplicada <SortIcon col="appliedAt" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: p => <span className="td-muted">{formatDateTime(p.appliedAt)}</span>,
             },
             {
               key: 'suspendedUntil',
-              header: <span onClick={() => handleSort('suspendedUntil')} style={{ cursor: 'pointer' }}>Suspendido hasta <SortIcon col="suspendedUntil" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('suspendedUntil')}>Suspendido hasta <SortIcon col="suspendedUntil" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: p => <SuspendedUntilCell value={p.suspendedUntil} />,
             },
             {
               key: 'active',
-              header: <span onClick={() => handleSort('active')} style={{ cursor: 'pointer' }}>Estado <SortIcon col="active" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('active')}>Estado <SortIcon col="active" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: p => <Badge variant={p.active ? 'AUSENTE' : 'active'} label={p.active ? 'Activa' : 'Levantada'} />,
             },
             {

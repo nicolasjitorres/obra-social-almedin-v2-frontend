@@ -64,25 +64,25 @@ function ScheduleFormModal({ schedule, onClose, onSuccess }: { schedule: any; on
     >
       <form id="sched-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-group">
-          <label className="form-label">Día</label>
-          <select {...register('dayOfWeek')} className={`form-select ${errors.dayOfWeek ? 'err' : ''}`}>
+          <label htmlFor="specialist-schedules-1" className="form-label">Día</label>
+          <select id="specialist-schedules-1" {...register('dayOfWeek')} className={`form-select ${errors.dayOfWeek ? 'err' : ''}`}>
             <option value="">Seleccionar...</option>
             {DAYS_OF_WEEK.map(d => <option key={d} value={d}>{DAY_LABELS[d]}</option>)}
           </select>
         </div>
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">Hora inicio</label>
-            <input {...register('startTime')} type="time" className={`form-input ${errors.startTime ? 'err' : ''}`} />
+            <label htmlFor="specialist-schedules-2" className="form-label">Hora inicio</label>
+            <input id="specialist-schedules-2" {...register('startTime')} type="time" className={`form-input ${errors.startTime ? 'err' : ''}`} />
           </div>
           <div className="form-group">
-            <label className="form-label">Hora fin</label>
-            <input {...register('endTime')} type="time" className={`form-input ${errors.endTime ? 'err' : ''}`} />
+            <label htmlFor="specialist-schedules-3" className="form-label">Hora fin</label>
+            <input id="specialist-schedules-3" {...register('endTime')} type="time" className={`form-input ${errors.endTime ? 'err' : ''}`} />
           </div>
         </div>
         <div className="form-group">
-          <label className="form-label">Duración del slot</label>
-          <select {...register('slotDuration')} className="form-select">
+          <label htmlFor="specialist-schedules-4" className="form-label">Duración del slot</label>
+          <select id="specialist-schedules-4" {...register('slotDuration')} className="form-select">
             {[10,15,20,30,45,60,90,120].map(m => <option key={m} value={m}>{m} min</option>)}
           </select>
         </div>
@@ -119,28 +119,28 @@ function UnavailModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: 
       <form id="unavail-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">Desde</label>
-            <input {...register('dateFrom')} type="date" className={`form-input ${errors.dateFrom ? 'err' : ''}`} />
+            <label htmlFor="specialist-schedules-5" className="form-label">Desde</label>
+            <input id="specialist-schedules-5" {...register('dateFrom')} type="date" className={`form-input ${errors.dateFrom ? 'err' : ''}`} />
             {errors.dateFrom && <p className="form-error">{errors.dateFrom.message}</p>}
           </div>
           <div className="form-group">
-            <label className="form-label">Hasta (opcional)</label>
-            <input {...register('dateTo')} type="date" className="form-input" />
+            <label htmlFor="specialist-schedules-6" className="form-label">Hasta (opcional)</label>
+            <input id="specialist-schedules-6" {...register('dateTo')} type="date" className="form-input" />
           </div>
         </div>
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">Hora inicio (opcional)</label>
-            <input {...register('startTime')} type="time" className="form-input" />
+            <label htmlFor="specialist-schedules-7" className="form-label">Hora inicio (opcional)</label>
+            <input id="specialist-schedules-7" {...register('startTime')} type="time" className="form-input" />
           </div>
           <div className="form-group">
-            <label className="form-label">Hora fin (opcional)</label>
-            <input {...register('endTime')} type="time" className="form-input" />
+            <label htmlFor="specialist-schedules-8" className="form-label">Hora fin (opcional)</label>
+            <input id="specialist-schedules-8" {...register('endTime')} type="time" className="form-input" />
           </div>
         </div>
         <div className="form-group">
-          <label className="form-label">Motivo</label>
-          <input {...register('reason')} className={`form-input ${errors.reason ? 'err' : ''}`} placeholder="Vacaciones, capacitación, consulta externa..." />
+          <label htmlFor="specialist-schedules-9" className="form-label">Motivo</label>
+          <input id="specialist-schedules-9" {...register('reason')} className={`form-input ${errors.reason ? 'err' : ''}`} placeholder="Vacaciones, capacitación, consulta externa..." />
           {errors.reason && <p className="form-error">{errors.reason.message}</p>}
         </div>
       </form>
@@ -192,7 +192,6 @@ export default function SpecialistSchedulesPage() {
     <SpecialistLayout>
       <div className="aff-header" style={{ marginBottom: '1.5rem' }}>
         <div>
-          <div className="aff-header-tag">Configuración</div>
           <h1 className="aff-header-title">Mis horarios</h1>
         </div>
         <button
@@ -213,7 +212,7 @@ export default function SpecialistSchedulesPage() {
             padding: '0.75rem 1.25rem', background: 'none', border: 'none',
             borderBottom: `2px solid ${activeTab === tab.key ? 'var(--color-accent)' : 'transparent'}`,
             color: activeTab === tab.key ? 'var(--color-accent)' : 'var(--color-muted)',
-            fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'var(--font-body)',
+            fontSize: '0.875rem', cursor: 'pointer', fontFamily: 'var(--font-body)',
           }}>
             {tab.label}
           </button>

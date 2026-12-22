@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import SpecialistLayout from "../../components/layout/SpecialistLayout";
+import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Modal from "../../components/ui/Modal";
 import Badge from "../../components/ui/Badge";
 import SearchInput from "../../components/ui/SearchInput";
@@ -120,22 +121,20 @@ function CompleteModal({
       >
         <div
           style={{
-            fontSize: "0.72rem",
+            fontSize: "0.875rem",
             color: "var(--color-muted)",
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
             marginBottom: "0.3rem",
           }}
         >
           Turno
         </div>
-        <div style={{ color: "var(--color-cream)", fontSize: "0.88rem" }}>
+        <div style={{ color: "var(--color-cream)", fontSize: "0.95rem" }}>
           {appt.affiliateName}
         </div>
         <div
           style={{
             color: "var(--color-muted)",
-            fontSize: "0.78rem",
+            fontSize: "0.875rem",
             marginTop: "0.2rem",
           }}
         >
@@ -146,8 +145,8 @@ function CompleteModal({
 
       <form id="complete-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-group">
-          <label className="form-label">Notas clínicas</label>
-          <textarea
+          <label htmlFor="specialist-agenda-1" className="form-label">Notas clínicas</label>
+          <textarea id="specialist-agenda-1"
             {...register("clinicalNotes")}
             rows={4}
             className="form-input"
@@ -156,8 +155,8 @@ function CompleteModal({
           />
         </div>
         <div className="form-group">
-          <label className="form-label">Prescripción / Receta</label>
-          <textarea
+          <label htmlFor="specialist-agenda-2" className="form-label">Prescripción / Receta</label>
+          <textarea id="specialist-agenda-2"
             {...register("prescription")}
             rows={3}
             className="form-input"
@@ -232,7 +231,7 @@ function DeriveModal({
           background: "var(--color-bg-mid)",
           border: "1px solid var(--color-border)",
           marginBottom: "0.5rem",
-          fontSize: "0.82rem",
+          fontSize: "0.95rem",
         }}
       >
         <span style={{ color: "var(--color-muted)" }}>Paciente: </span>
@@ -244,8 +243,8 @@ function DeriveModal({
       <form id="derive-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">Fecha</label>
-            <input
+            <label htmlFor="specialist-agenda-3" className="form-label">Fecha</label>
+            <input id="specialist-agenda-3"
               {...register("date")}
               type="date"
               min={minDate}
@@ -254,8 +253,8 @@ function DeriveModal({
             {errors.date && <p className="form-error">{errors.date.message}</p>}
           </div>
           <div className="form-group">
-            <label className="form-label">Hora</label>
-            <input
+            <label htmlFor="specialist-agenda-4" className="form-label">Hora</label>
+            <input id="specialist-agenda-4"
               {...register("startTime")}
               type="time"
               className={`form-input ${errors.startTime ? "err" : ""}`}
@@ -266,8 +265,8 @@ function DeriveModal({
           </div>
         </div>
         <div className="form-group">
-          <label className="form-label">Tipo de cita</label>
-          <select
+          <label htmlFor="specialist-agenda-5" className="form-label">Tipo de cita</label>
+          <select id="specialist-agenda-5"
             {...register("type")}
             className={`form-select ${errors.type ? "err" : ""}`}
           >
@@ -338,7 +337,7 @@ function CancelModal({
           background: "var(--color-bg-mid)",
           border: "1px solid var(--color-border)",
           marginBottom: "0.5rem",
-          fontSize: "0.82rem",
+          fontSize: "0.95rem",
         }}
       >
         <span style={{ color: "var(--color-muted)" }}>Paciente: </span>
@@ -351,8 +350,8 @@ function CancelModal({
       </div>
       <form id="cancel-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-group">
-          <label className="form-label">Motivo de cancelación</label>
-          <textarea
+          <label htmlFor="specialist-agenda-6" className="form-label">Motivo de cancelación</label>
+          <textarea id="specialist-agenda-6"
             {...register("reason")}
             rows={3}
             className={`form-input ${errors.reason ? "err" : ""}`}
@@ -446,7 +445,6 @@ export default function SpecialistAgendaPage() {
   return (
     <SpecialistLayout>
       <div className="aff-header">
-        <div className="aff-header-tag">Gestión</div>
         <h1 className="aff-header-title">Mi agenda</h1>
       </div>
 
@@ -479,7 +477,7 @@ export default function SpecialistAgendaPage() {
             placeholder="Buscar paciente..."
           />
           <span
-            style={{ fontSize: '0.75rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}
+            style={{ fontSize: '0.875rem', color: 'var(--color-muted)', whiteSpace: 'nowrap' }}
           >
             {filtered.length} turno{filtered.length !== 1 ? "s" : ""}
           </span>
@@ -524,7 +522,7 @@ export default function SpecialistAgendaPage() {
                     <span
                       style={{
                         color: "var(--color-accent)",
-                        fontSize: "0.7rem",
+                        fontSize: "0.875rem",
                       }}
                     >
                       Segunda cita
@@ -534,7 +532,7 @@ export default function SpecialistAgendaPage() {
                 {a.clinicalNotes && (
                   <div
                     style={{
-                      fontSize: "0.75rem",
+                      fontSize: "0.875rem",
                       color: "var(--color-muted)",
                       marginTop: "0.35rem",
                       fontStyle: "italic",
@@ -637,53 +635,13 @@ export default function SpecialistAgendaPage() {
         />
       )}
       {absentTarget && (
-        <div className="modal-overlay" onClick={() => setAbsentTarget(null)}>
-          <div
-            className="modal"
-            style={{ maxWidth: 400 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="modal-header">
-              <h2 className="modal-title">Marcar ausente</h2>
-              <button
-                className="modal-close"
-                onClick={() => setAbsentTarget(null)}
-              >
-                ✕
-              </button>
-            </div>
-            <div className="modal-body">
-              <p
-                style={{
-                  color: "var(--color-cream)",
-                  fontSize: "0.88rem",
-                  lineHeight: 1.6,
-                }}
-              >
-                ¿Marcar a <strong>{absentTarget.affiliateName}</strong> como
-                ausente? El afiliado puede recibir una penalidad por
-                inasistencia.
-              </p>
-            </div>
-            <div className="modal-footer">
-              <button
-                className="btn-secondary"
-                onClick={() => setAbsentTarget(null)}
-              >
-                Cancelar
-              </button>
-              <button
-                className="btn-danger"
-                disabled={absentMutation.isPending}
-                onClick={() => absentMutation.mutate(absentTarget.id)}
-              >
-                {absentMutation.isPending
-                  ? "Procesando..."
-                  : "Confirmar ausencia"}
-              </button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDialog
+          title="Marcar ausente"
+          message={`¿Marcar a ${absentTarget.affiliateName} como ausente? Puede recibir una penalidad por la falta.`}
+          confirmLabel={absentMutation.isPending ? "Guardando…" : "Marcar ausente"}
+          onConfirm={() => absentMutation.mutate(absentTarget.id)}
+          onCancel={() => setAbsentTarget(null)}
+        />
       )}
 
       {toast && (

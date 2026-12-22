@@ -5,10 +5,8 @@
   border: none;
   padding: 0.65rem 1.4rem;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -26,7 +24,7 @@
   color: var(--color-muted);
   padding: 0.65rem 1.4rem;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -41,7 +39,7 @@
   color: var(--color-error-text);
   padding: 0.65rem 1.4rem;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -54,7 +52,7 @@
   border: 1px solid var(--color-border);
   color: var(--color-muted);
   padding: 0.3rem 0.6rem;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
@@ -75,9 +73,7 @@
 /* Pequeño — afiliado */
 .btn-sm {
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   padding: 0.4rem 1rem;
   border: 1px solid var(--color-border);
   background: transparent;
@@ -122,9 +118,7 @@
 }
 
 .chip {
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--color-border);
   background: none;
@@ -145,9 +139,7 @@
 
 /* Badges */
 .badge {
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   padding: 0.28rem 0.65rem;
   border: 1px solid;
   display: inline-block;
@@ -159,14 +151,14 @@
   border-color: var(--color-success-border);
   background: var(--color-success-soft);
 }
-.badge-PENDIENTE {
+.badge-PENDIENTE,
+.badge-AUSENTE {
   color: var(--color-warning-text);
   border-color: var(--color-warning-border);
   background: var(--color-warning-soft);
 }
 .badge-inactive,
-.badge-CANCELADA,
-.badge-AUSENTE {
+.badge-CANCELADA {
   color: var(--color-error-text);
   border-color: var(--color-error-border);
   background: var(--color-error-soft);
@@ -191,9 +183,7 @@
 }
 
 .form-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--color-muted);
   line-height: 1;
 }
@@ -203,9 +193,8 @@
   border: 1px solid var(--color-border);
   color: var(--color-cream);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   padding: 0.7rem 0.9rem;
-  outline: none;
   transition: border-color 0.2s;
   width: 100%;
 }
@@ -225,9 +214,8 @@
   border: 1px solid var(--color-border);
   color: var(--color-cream);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   padding: 0.7rem 0.9rem;
-  outline: none;
   transition: border-color 0.2s;
   width: 100%;
   appearance: none;
@@ -244,7 +232,7 @@
 }
 
 .form-error {
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   color: var(--color-error);
 }
 
@@ -276,7 +264,7 @@
 .modal-title {
   font-family: var(--font-display);
   font-size: 1.4rem;
-  font-weight: 300;
+  font-weight: 700;
   color: var(--color-cream);
 }
 .modal-close {
@@ -315,12 +303,12 @@
 .confirm-dialog-title {
   font-family: var(--font-display);
   font-size: 1.4rem;
-  font-weight: 300;
+  font-weight: 700;
   color: var(--color-cream);
   margin-bottom: 0.75rem;
 }
 .confirm-dialog-msg {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--color-muted);
   line-height: 1.6;
   margin-bottom: 1.5rem;
@@ -337,7 +325,7 @@
   bottom: 2rem;
   right: 2rem;
   padding: 0.85rem 1.25rem;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   z-index: 300;
   border: 1px solid;
   animation: slideUp 0.3s ease;
@@ -403,22 +391,20 @@
 }
 
 .metric-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--color-muted);
   margin-bottom: 0.6rem;
 }
 .metric-value {
   font-family: var(--font-display);
   font-size: 2.4rem;
-  font-weight: 300;
+  font-weight: 700;
   color: var(--color-cream);
   line-height: 1;
   margin-bottom: 0.3rem;
 }
 .metric-sub {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
 }
 .metric-accent {
@@ -430,7 +416,7 @@
   padding: 3rem;
   text-align: center;
   color: var(--color-muted);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-style: italic;
   border: 1px solid var(--color-border);
   background: var(--color-bg-soft);
@@ -442,9 +428,8 @@
   border: 1px solid var(--color-border);
   color: var(--color-cream);
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   padding: 0.5rem 0.9rem;
-  outline: none;
   transition: border-color 0.2s;
 }
 .adm-search:focus {
@@ -463,15 +448,13 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
 }
 
 thead th {
   padding: 0.85rem 1.2rem;
   text-align: left;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--color-muted);
   border-bottom: 1px solid var(--color-border);
   cursor: pointer;
@@ -499,7 +482,7 @@ tbody td {
 
 .td-muted {
   color: var(--color-muted);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
 }
 .empty-row td,
 .loading-row td {
@@ -564,13 +547,11 @@ tbody td {
 }
 
 .alert-banner-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   margin-bottom: 0.25rem;
 }
 .alert-banner-msg {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 /* Hamburger */
@@ -601,3 +582,19 @@ tbody td {
     grid-template-columns: 1fr;
   }
 }
+
+/* Controles: esquinas y alto cómodo para tocar */
+.btn-primary, .btn-secondary, .btn-danger, .btn-sm, .btn-icon, .chip, .form-input, .form-select, .adm-search, .hamburger-btn { border-radius: var(--radio); min-height: 44px; }
+.btn-primary, .btn-sm.primary { font-weight: 700; }
+.badge { border-radius: 999px; }
+.modal, .confirm-dialog, .metric-card, .toast, .alert-banner, .empty-state { border-radius: 12px; }
+.metric-card::before { display: none; }
+.form-label { color: var(--color-cream); font-weight: 700; }
+.empty-state, .empty-row td, .loading-row td { font-style: normal; }
+.modal { margin: auto; color: var(--color-cream); }
+.modal::backdrop { background: rgba(8, 20, 26, 0.6); }
+.modal-close { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px; }
+.th-orden { min-height: 32px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.th-orden:hover { text-decoration: underline; }
+.form-input, .form-select, .adm-search { background: var(--color-bg-soft); }
+.form-input[readonly] { background: var(--color-bg-mid); opacity: 1 !important; }

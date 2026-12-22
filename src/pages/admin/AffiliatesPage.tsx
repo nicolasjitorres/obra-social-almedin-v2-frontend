@@ -108,8 +108,8 @@ function AffiliateForm({
       <form id="affiliate-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">Nombre</label>
-            <input
+            <label htmlFor="affiliates-1" className="form-label">Nombre</label>
+            <input id="affiliates-1"
               {...register("firstName")}
               className={`form-input ${errors.firstName ? "err" : ""}`}
             />
@@ -118,8 +118,8 @@ function AffiliateForm({
             )}
           </div>
           <div className="form-group">
-            <label className="form-label">Apellido</label>
-            <input
+            <label htmlFor="affiliates-2" className="form-label">Apellido</label>
+            <input id="affiliates-2"
               {...register("lastName")}
               className={`form-input ${errors.lastName ? "err" : ""}`}
             />
@@ -130,16 +130,16 @@ function AffiliateForm({
         </div>
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">DNI</label>
-            <input
+            <label htmlFor="affiliates-3" className="form-label">DNI</label>
+            <input id="affiliates-3"
               {...register("dni")}
               className={`form-input ${errors.dni ? "err" : ""}`}
             />
             {errors.dni && <p className="form-error">{errors.dni.message}</p>}
           </div>
           <div className="form-group">
-            <label className="form-label">Código obra social</label>
-            <input
+            <label htmlFor="affiliates-4" className="form-label">Código obra social</label>
+            <input id="affiliates-4"
               {...register("healthInsuranceCode")}
               className={`form-input ${errors.healthInsuranceCode ? "err" : ""}`}
             />
@@ -149,8 +149,8 @@ function AffiliateForm({
           </div>
         </div>
         <div className="form-group">
-          <label className="form-label">Email</label>
-          <input
+          <label htmlFor="affiliates-5" className="form-label">Email</label>
+          <input id="affiliates-5"
             {...register("email")}
             type="email"
             className={`form-input ${errors.email ? "err" : ""}`}
@@ -158,10 +158,10 @@ function AffiliateForm({
           {errors.email && <p className="form-error">{errors.email.message}</p>}
         </div>
         <div className="form-group">
-          <label className="form-label">
+          <label htmlFor="affiliates-6" className="form-label">
             {isEdit ? "Nueva contraseña (opcional)" : "Contraseña"}
           </label>
-          <input
+          <input id="affiliates-6"
             {...register("password")}
             type="password"
             placeholder={isEdit ? "Dejar vacío para no cambiar" : "••••••••"}
@@ -256,7 +256,6 @@ export default function AffiliatesPage() {
     <AdminLayout>
       <div className="adm-header">
         <div>
-          <div className="adm-header-tag">Gestión</div>
           <h1 className="adm-header-title">Afiliados</h1>
         </div>
         <button className="btn-primary" onClick={openCreate}>

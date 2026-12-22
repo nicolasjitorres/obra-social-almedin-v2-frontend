@@ -151,8 +151,8 @@ function ScheduleForm({
     >
       <form id="schedule-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-group">
-          <label className="form-label">Día de la semana</label>
-          <select
+          <label htmlFor="schedules-1" className="form-label">Día de la semana</label>
+          <select id="schedules-1"
             {...register("dayOfWeek")}
             className={`form-select ${errors.dayOfWeek ? "err" : ""}`}
           >
@@ -170,8 +170,8 @@ function ScheduleForm({
 
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">Hora inicio</label>
-            <input
+            <label htmlFor="schedules-2" className="form-label">Hora inicio</label>
+            <input id="schedules-2"
               {...register("startTime")}
               type="time"
               className={`form-input ${errors.startTime ? "err" : ""}`}
@@ -181,8 +181,8 @@ function ScheduleForm({
             )}
           </div>
           <div className="form-group">
-            <label className="form-label">Hora fin</label>
-            <input
+            <label htmlFor="schedules-3" className="form-label">Hora fin</label>
+            <input id="schedules-3"
               {...register("endTime")}
               type="time"
               className={`form-input ${errors.endTime ? "err" : ""}`}
@@ -194,8 +194,8 @@ function ScheduleForm({
         </div>
 
         <div className="form-group">
-          <label className="form-label">Duración del slot (minutos)</label>
-          <select
+          <label htmlFor="schedules-4" className="form-label">Duración del slot (minutos)</label>
+          <select id="schedules-4"
             {...register("slotDuration")}
             className={`form-select ${errors.slotDuration ? "err" : ""}`}
           >
@@ -297,7 +297,6 @@ export default function SchedulesPage() {
     <AdminLayout>
       <div className="adm-header">
         <div>
-          <div className="adm-header-tag">Gestión</div>
           <h1 className="adm-header-title">Horarios</h1>
         </div>
         {selectedSpecialistId && (
@@ -322,9 +321,7 @@ export default function SchedulesPage() {
         >
           <div
             style={{
-              fontSize: "0.65rem",
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
+              fontSize: "0.875rem",
               color: "var(--color-muted)",
               whiteSpace: "nowrap",
             }}
@@ -368,7 +365,7 @@ export default function SchedulesPage() {
                     style={{
                       padding: "0.85rem 1rem",
                       color: "var(--color-muted)",
-                      fontSize: "0.82rem",
+                      fontSize: "0.95rem",
                       fontStyle: "italic",
                     }}
                   >
@@ -386,26 +383,26 @@ export default function SchedulesPage() {
                       style={{
                         padding: "0.75rem 1rem",
                         cursor: "pointer",
-                        fontSize: "0.83rem",
+                        fontSize: "0.95rem",
                         color:
                           selectedSpecialistId === s.id
                             ? "var(--accent)"
                             : "var(--color-cream)",
                         background:
                           selectedSpecialistId === s.id
-                            ? "rgba(201,168,76,0.07)"
+                            ? "var(--color-accent-soft)"
                             : "transparent",
-                        borderBottom: "1px solid rgba(201,168,76,0.05)",
+                        borderBottom: "1px solid var(--color-accent-soft)",
                         transition: "background 0.15s",
                       }}
                       onMouseEnter={(e) =>
                         (e.currentTarget.style.background =
-                          "rgba(201,168,76,0.05)")
+                          "var(--color-accent-soft)")
                       }
                       onMouseLeave={(e) =>
                         (e.currentTarget.style.background =
                           selectedSpecialistId === s.id
-                            ? "rgba(201,168,76,0.07)"
+                            ? "var(--color-accent-soft)"
                             : "transparent")
                       }
                     >
@@ -414,7 +411,7 @@ export default function SchedulesPage() {
                       </div>
                       <div
                         style={{
-                          fontSize: "0.72rem",
+                          fontSize: "0.875rem",
                           color: "var(--color-muted)",
                           marginTop: "0.1rem",
                         }}
@@ -435,7 +432,7 @@ export default function SchedulesPage() {
               style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
             >
               <span
-                style={{ fontSize: "0.72rem", color: "var(--color-muted)" }}
+                style={{ fontSize: "0.875rem", color: "var(--color-muted)" }}
               >
                 {sortedSchedules.length} horario
                 {sortedSchedules.length !== 1 ? "s" : ""}
@@ -464,7 +461,7 @@ export default function SchedulesPage() {
             textAlign: "center",
             color: "var(--color-muted)",
             fontStyle: "italic",
-            fontSize: "0.88rem",
+            fontSize: "0.95rem",
           }}
         >
           Seleccioná un especialista para ver sus horarios

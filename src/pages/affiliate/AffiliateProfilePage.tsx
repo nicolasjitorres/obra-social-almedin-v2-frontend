@@ -81,7 +81,6 @@ export default function AffiliateProfilePage() {
   return (
     <AffiliateLayout>
       <div className="aff-header">
-        <div className="aff-header-tag">Cuenta</div>
         <h1 className="aff-header-title">Mi perfil</h1>
       </div>
 
@@ -105,15 +104,15 @@ export default function AffiliateProfilePage() {
               {profile.firstName?.[0]}{profile.lastName?.[0]}
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: '0.95rem', color: 'var(--color-cream)', fontWeight: 500 }}>
+              <div style={{ fontSize: '1rem', color: 'var(--color-cream)', fontWeight: 500 }}>
                 {profile.firstName} {profile.lastName}
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)', marginTop: '0.2rem' }}>
+              <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)', marginTop: '0.2rem' }}>
                 DNI {profile.dni} · Código OS: {profile.healthInsuranceCode}
               </div>
             </div>
             <div style={{
-              fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+              fontSize: '0.875rem',
               padding: '0.3rem 0.75rem', border: '1px solid var(--color-success-border)',
               color: 'var(--color-success-text)', background: 'var(--color-success-soft)',
             }}>
@@ -129,7 +128,7 @@ export default function AffiliateProfilePage() {
               padding: '0.75rem 1.25rem', background: 'none', border: 'none',
               borderBottom: `2px solid ${activeTab === tab.key ? 'var(--color-accent)' : 'transparent'}`,
               color: activeTab === tab.key ? 'var(--color-accent)' : 'var(--color-muted)',
-              fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'var(--font-body)',
+              fontSize: '0.875rem', cursor: 'pointer', fontFamily: 'var(--font-body)',
               transition: 'all 0.2s',
             }}>
               {tab.label}
@@ -142,8 +141,8 @@ export default function AffiliateProfilePage() {
           <form onSubmit={profileForm.handleSubmit(d => profileMutation.mutate(d))} noValidate>
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">Nombre</label>
-                <input
+                <label htmlFor="affiliate-profile-1" className="form-label">Nombre</label>
+                <input id="affiliate-profile-1"
                   {...profileForm.register('firstName')}
                   className={`form-input ${profileForm.formState.errors.firstName ? 'err' : ''}`}
                 />
@@ -152,8 +151,8 @@ export default function AffiliateProfilePage() {
                 )}
               </div>
               <div className="form-group">
-                <label className="form-label">Apellido</label>
-                <input
+                <label htmlFor="affiliate-profile-2" className="form-label">Apellido</label>
+                <input id="affiliate-profile-2"
                   {...profileForm.register('lastName')}
                   className={`form-input ${profileForm.formState.errors.lastName ? 'err' : ''}`}
                 />
@@ -163,8 +162,8 @@ export default function AffiliateProfilePage() {
               </div>
             </div>
             <div className="form-group">
-              <label className="form-label">Email</label>
-              <input
+              <label htmlFor="affiliate-profile-3" className="form-label">Email</label>
+              <input id="affiliate-profile-3"
                 {...profileForm.register('email')}
                 type="email"
                 className={`form-input ${profileForm.formState.errors.email ? 'err' : ''}`}
@@ -177,14 +176,14 @@ export default function AffiliateProfilePage() {
             {/* Campos de solo lectura */}
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">DNI</label>
-                <input value={profile?.dni ?? ''} className="form-input" readOnly
-                  style={{ opacity: 0.6, cursor: 'not-allowed' }} />
+                <label htmlFor="affiliate-profile-4" className="form-label">DNI</label>
+                <input id="affiliate-profile-4" value={profile?.dni ?? ''} className="form-input" readOnly
+                  />
               </div>
               <div className="form-group">
-                <label className="form-label">Código obra social</label>
-                <input value={profile?.healthInsuranceCode ?? ''} className="form-input" readOnly
-                  style={{ opacity: 0.6, cursor: 'not-allowed' }} />
+                <label htmlFor="affiliate-profile-5" className="form-label">Código obra social</label>
+                <input id="affiliate-profile-5" value={profile?.healthInsuranceCode ?? ''} className="form-input" readOnly
+                  />
               </div>
             </div>
 
@@ -204,8 +203,8 @@ export default function AffiliateProfilePage() {
         {activeTab === 'password' && (
           <form onSubmit={passwordForm.handleSubmit(d => passwordMutation.mutate(d))} noValidate>
             <div className="form-group">
-              <label className="form-label">Contraseña actual</label>
-              <input
+              <label htmlFor="affiliate-profile-6" className="form-label">Contraseña actual</label>
+              <input id="affiliate-profile-6"
                 {...passwordForm.register('currentPassword')}
                 type="password"
                 placeholder="••••••••"
@@ -217,8 +216,8 @@ export default function AffiliateProfilePage() {
               )}
             </div>
             <div className="form-group">
-              <label className="form-label">Nueva contraseña</label>
-              <input
+              <label htmlFor="affiliate-profile-7" className="form-label">Nueva contraseña</label>
+              <input id="affiliate-profile-7"
                 {...passwordForm.register('newPassword')}
                 type="password"
                 placeholder="Mínimo 6 caracteres"
@@ -230,8 +229,8 @@ export default function AffiliateProfilePage() {
               )}
             </div>
             <div className="form-group">
-              <label className="form-label">Confirmar nueva contraseña</label>
-              <input
+              <label htmlFor="affiliate-profile-8" className="form-label">Confirmar nueva contraseña</label>
+              <input id="affiliate-profile-8"
                 {...passwordForm.register('confirmPassword')}
                 type="password"
                 placeholder="Repetí la nueva contraseña"

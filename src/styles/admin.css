@@ -32,7 +32,7 @@
 .sidebar-logo {
   font-family: var(--font-display);
   font-size: 1.3rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-cream);
   padding: 0 1.5rem 2rem;
   border-bottom: 1px solid var(--color-border);
@@ -60,7 +60,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem 1.5rem;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   color: var(--color-muted);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -84,7 +84,7 @@
 }
 
 .sidebar-nav-icon {
-  font-size: 0.9rem;
+  font-size: 1rem;
   width: 18px;
   text-align: center;
 }
@@ -97,7 +97,7 @@
   gap: 0.6rem;
 }
 .sidebar-user-name {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: var(--color-cream);
   margin-bottom: 0.2rem;
   white-space: nowrap;
@@ -105,14 +105,12 @@
   text-overflow: ellipsis;
 }
 .sidebar-user-role {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  background: var(--color-accent);
+  font-size: 0.875rem;
+  color: var(--color-muted);
   margin-bottom: 0.75rem;
 }
 .sidebar-logout {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
   background: none;
   border: 1px solid var(--color-border);
@@ -135,16 +133,14 @@
   justify-content: space-between;
 }
 .adm-header-tag {
-  font-size: 0.65rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  background: var(--color-accent);
+  font-size: 0.875rem;
+  color: var(--color-muted);
   margin-bottom: 0.4rem;
 }
 .adm-header-title {
   font-family: var(--font-display);
   font-size: 2rem;
-  font-weight: 300;
+  font-weight: 700;
   color: var(--color-cream);
 }
 
@@ -165,7 +161,7 @@
 .adm-section-title {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  font-weight: 400;
+  font-weight: 700;
   color: var(--color-cream);
 }
 .adm-controls {
@@ -190,7 +186,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
 }
 .pagination-btns {
@@ -203,7 +199,7 @@
   color: var(--color-muted);
   padding: 0.35rem 0.7rem;
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   transition: all 0.2s;
   font-family: var(--font-body);
 }

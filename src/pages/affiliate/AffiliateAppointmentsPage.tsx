@@ -103,14 +103,14 @@ function CancelModal({
       >
         <div
           style={{
-            fontSize: "0.88rem",
+            fontSize: "0.95rem",
             color: "var(--color-cream)",
             marginBottom: "0.2rem",
           }}
         >
           {appt.specialistName}
         </div>
-        <div style={{ fontSize: "0.75rem", color: "var(--color-muted)" }}>
+        <div style={{ fontSize: "0.875rem", color: "var(--color-muted)" }}>
           {appt.date} · {appt.startTime?.slice(0, 5)} ·{" "}
           {TYPE_LABELS[appt.type] ?? appt.type}
         </div>
@@ -118,8 +118,8 @@ function CancelModal({
 
       <form id="cancel-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-group">
-          <label className="form-label">Motivo de cancelación</label>
-          <textarea
+          <label htmlFor="affiliate-appointments-1" className="form-label">Motivo de cancelación</label>
+          <textarea id="affiliate-appointments-1"
             {...register("reason")}
             rows={3}
             placeholder="Contanos por qué cancelás..."
@@ -179,7 +179,6 @@ export default function AffiliateAppointmentsPage() {
   return (
     <AffiliateLayout>
       <div className="aff-header">
-        <div className="aff-header-tag">Mi historial</div>
         <h1 className="aff-header-title">Mis turnos</h1>
       </div>
 
@@ -204,7 +203,7 @@ export default function AffiliateAppointmentsPage() {
         <span
           style={{
             marginLeft: "auto",
-            fontSize: "0.78rem",
+            fontSize: "0.875rem",
             color: "var(--color-muted)",
           }}
         >
@@ -254,7 +253,7 @@ export default function AffiliateAppointmentsPage() {
                 {appt.cancellationReason && (
                   <div
                     style={{
-                      fontSize: "0.72rem",
+                      fontSize: "0.875rem",
                       color: "var(--color-muted)",
                       marginTop: "0.3rem",
                       fontStyle: "italic",

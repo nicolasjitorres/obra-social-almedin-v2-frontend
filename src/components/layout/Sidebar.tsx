@@ -3,16 +3,17 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../../store/authStore";
 import { useQueryClient } from "@tanstack/react-query";
 import ThemeToggle from "../ui/ThemeToggle";
+import Icon, { type IconName } from "../ui/Icon";
 import Logo from "../ui/Logo";
 import MobileMenu from "../ui/MobileMenu";
 
-const NAV_ITEMS = [
-  { label: "Dashboard", icon: "◈", path: "/admin/dashboard" },
-  { label: "Afiliados", icon: "◉", path: "/admin/affiliates" },
-  { label: "Especialistas", icon: "✦", path: "/admin/specialists" },
-  { label: "Turnos", icon: "◷", path: "/admin/appointments" },
-  { label: "Horarios", icon: "▦", path: "/admin/schedules" },
-  { label: "Penalidades", icon: "⚑", path: "/admin/penalties" },
+const NAV_ITEMS: { label: string; icon: IconName; path: string }[] = [
+  { label: "Inicio", icon: "inicio", path: "/admin/dashboard" },
+  { label: "Afiliados", icon: "personas", path: "/admin/affiliates" },
+  { label: "Especialistas", icon: "medico", path: "/admin/specialists" },
+  { label: "Turnos", icon: "turno", path: "/admin/appointments" },
+  { label: "Horarios", icon: "horario", path: "/admin/schedules" },
+  { label: "Penalidades", icon: "alerta", path: "/admin/penalties" },
 ];
 
 export default function Sidebar() {
@@ -34,13 +35,14 @@ export default function Sidebar() {
         {NAV_ITEMS.map((item) => (
           <button
             key={item.path}
+            aria-current={location.pathname === item.path ? "page" : undefined}
             className={`sidebar-nav-item ${location.pathname === item.path ? "active" : ""}`}
             onClick={() => {
               navigate(item.path);
               onNavigate?.();
             }}
           >
-            <span className="sidebar-nav-icon">{item.icon}</span>
+            <Icon name={item.icon} />
             {item.label}
           </button>
         ))}
@@ -101,7 +103,7 @@ export default function Sidebar() {
               setMobileOpen(false);
             }}
           />
-          <button
+          <button aria-label="Cerrar"
             onClick={() => setMobileOpen(false)}
             style={{
               background: "none",
@@ -112,7 +114,7 @@ export default function Sidebar() {
               lineHeight: 1,
             }}
           >
-            ✕
+            <Icon name="cerrar" />
           </button>
         </div>
         <NavContent onNavigate={() => setMobileOpen(false)} />

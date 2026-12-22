@@ -7,6 +7,8 @@ interface SearchInputProps {
 export default function SearchInput({ value, onChange, placeholder = 'Buscar...' }: SearchInputProps) {
   return (
     <input
+      type="search"
+      aria-label={placeholder}
       className="adm-search"
       placeholder={placeholder}
       value={value}

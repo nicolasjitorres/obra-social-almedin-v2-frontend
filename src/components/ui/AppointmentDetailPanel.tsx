@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import Badge from "./Badge";
 
 const STATUS_LABELS: Record<string, string> = {
@@ -43,9 +44,7 @@ function Field({ label, value }: { label: string; value?: string | null }) {
     <div style={{ marginBottom: "1rem" }}>
       <div
         style={{
-          fontSize: "0.62rem",
-          letterSpacing: "0.15em",
-          textTransform: "uppercase",
+          fontSize: "0.875rem",
           color: "var(--color-muted)",
           marginBottom: "0.3rem",
         }}
@@ -54,7 +53,7 @@ function Field({ label, value }: { label: string; value?: string | null }) {
       </div>
       <div
         style={{
-          fontSize: "0.88rem",
+          fontSize: "0.95rem",
           color: "var(--color-cream)",
           lineHeight: 1.6,
         }}
@@ -125,9 +124,7 @@ export default function AppointmentDetailPanel({
           <div>
             <div
               style={{
-                fontSize: "0.62rem",
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
                 color: "var(--color-accent)",
                 marginBottom: "0.4rem",
               }}
@@ -148,7 +145,7 @@ export default function AppointmentDetailPanel({
             </div>
             <div
               style={{
-                fontSize: "0.75rem",
+                fontSize: "0.875rem",
                 color: "var(--color-muted)",
                 marginTop: "0.2rem",
               }}
@@ -156,7 +153,7 @@ export default function AppointmentDetailPanel({
               {dateFormatted}
             </div>
           </div>
-          <button
+          <button aria-label="Cerrar"
             onClick={onClose}
             style={{
               background: "none",
@@ -168,7 +165,7 @@ export default function AppointmentDetailPanel({
               lineHeight: 1,
             }}
           >
-            ✕
+            <Icon name="cerrar" />
           </button>
         </div>
 
@@ -210,9 +207,7 @@ export default function AppointmentDetailPanel({
             <div style={{ marginBottom: "1.25rem" }}>
               <div
                 style={{
-                  fontSize: "0.62rem",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
                   color: "var(--color-accent)",
                   marginBottom: "0.75rem",
                 }}
@@ -224,7 +219,7 @@ export default function AppointmentDetailPanel({
                   background: "var(--color-bg-mid)",
                   border: "1px solid var(--color-border)",
                   padding: "1rem",
-                  fontSize: "0.85rem",
+                  fontSize: "0.95rem",
                   color: "var(--color-cream)",
                   lineHeight: 1.7,
                 }}
@@ -239,9 +234,7 @@ export default function AppointmentDetailPanel({
             <div style={{ marginBottom: "1.25rem" }}>
               <div
                 style={{
-                  fontSize: "0.62rem",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
                   color: "var(--color-accent)",
                   marginBottom: "0.75rem",
                 }}
@@ -253,7 +246,7 @@ export default function AppointmentDetailPanel({
                   background: "var(--color-bg-mid)",
                   border: "1px solid var(--color-border)",
                   padding: "1rem",
-                  fontSize: "0.85rem",
+                  fontSize: "0.95rem",
                   color: "var(--color-cream)",
                   lineHeight: 1.7,
                 }}
@@ -268,9 +261,7 @@ export default function AppointmentDetailPanel({
             <div style={{ marginBottom: "1.25rem" }}>
               <div
                 style={{
-                  fontSize: "0.62rem",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
                   color: "var(--color-muted)",
                   marginBottom: "0.75rem",
                 }}
@@ -281,7 +272,7 @@ export default function AppointmentDetailPanel({
               {appt.cancelledBy && (
                 <div
                   style={{
-                    fontSize: "0.7rem",
+                    fontSize: "0.875rem",
                     color: "var(--color-muted)",
                     marginBottom: "0.5rem",
                     display: "flex",
@@ -292,9 +283,7 @@ export default function AppointmentDetailPanel({
                   <span>Cancelado por:</span>
                   <span
                     style={{
-                      fontSize: "0.65rem",
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
+                      fontSize: "0.875rem",
                       padding: "0.15rem 0.6rem",
                       border: `1px solid ${appt.cancelledBy === "SPECIALIST" ? "var(--color-border-hover)" : appt.cancelledBy === "ADMIN" ? "rgba(239,68,68,0.3)" : "var(--color-border)"}`,
                       color:
@@ -324,7 +313,7 @@ export default function AppointmentDetailPanel({
                   background: "var(--color-error-soft)",
                   border: "1px solid var(--color-error-border)",
                   padding: "1rem",
-                  fontSize: "0.85rem",
+                  fontSize: "0.95rem",
                   color: "var(--color-error-text)",
                   lineHeight: 1.7,
                   fontStyle: "italic",
@@ -339,7 +328,7 @@ export default function AppointmentDetailPanel({
           {appt.parentAppointmentId && (
             <div
               style={{
-                fontSize: "0.75rem",
+                fontSize: "0.875rem",
                 color: "var(--color-accent)",
                 background: "var(--color-accent-soft)",
                 border: "1px solid var(--color-border-hover)",

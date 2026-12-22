@@ -1,3 +1,4 @@
+import Icon from "../ui/Icon";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../../store/authStore";
@@ -94,20 +95,18 @@ export default function SpecialistLayout({
           <div>
             <div
               style={{
-                fontSize: "0.65rem",
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
                 color: "var(--color-accent)",
                 marginBottom: "0.2rem",
               }}
             >
               Especialista
             </div>
-            <div style={{ fontSize: "0.88rem", color: "var(--color-cream)" }}>
+            <div style={{ fontSize: "0.95rem", color: "var(--color-cream)" }}>
               Dr/a. {user?.fullName}
             </div>
           </div>
-          <button
+          <button aria-label="Cerrar"
             onClick={() => setMobileOpen(false)}
             style={{
               background: "none",
@@ -117,7 +116,7 @@ export default function SpecialistLayout({
               cursor: "pointer",
             }}
           >
-            ✕
+            <Icon name="cerrar" />
           </button>
         </div>
         <nav style={{ flex: 1, padding: "1rem 0" }}>

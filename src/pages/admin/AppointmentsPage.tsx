@@ -91,19 +91,19 @@ function CancelModal({
       }
     >
       <form id="cancel-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div style={{ marginBottom: '1rem', padding: '0.85rem 1rem', background: 'rgba(201,168,76,0.05)', border: '1px solid var(--color-border)' }}>
-          <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)', marginBottom: '0.3rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Turno</div>
-          <div style={{ color: 'var(--color-cream)', fontSize: '0.88rem' }}>
+        <div style={{ marginBottom: '1rem', padding: '0.85rem 1rem', background: 'var(--color-accent-soft)', border: '1px solid var(--color-border)' }}>
+          <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)', marginBottom: '0.3rem', }}>Turno</div>
+          <div style={{ color: 'var(--color-cream)', fontSize: '0.95rem' }}>
             {appointment.affiliateName} → {appointment.specialistName}
           </div>
-          <div style={{ color: 'var(--color-muted)', fontSize: '0.78rem', marginTop: '0.2rem' }}>
+          <div style={{ color: 'var(--color-muted)', fontSize: '0.875rem', marginTop: '0.2rem' }}>
             {appointment.date} · {appointment.startTime?.slice(0, 5)} · {TYPE_LABELS[appointment.type] ?? appointment.type}
           </div>
         </div>
 
         <div className="form-group">
-          <label className="form-label">Cancelado por</label>
-          <select {...register('cancelledBy')} className="form-select">
+          <label htmlFor="appointments-1" className="form-label">Cancelado por</label>
+          <select id="appointments-1" {...register('cancelledBy')} className="form-select">
             <option value="ADMIN">Administración</option>
             <option value="AFFILIATE">Afiliado</option>
             <option value="SPECIALIST">Especialista</option>
@@ -111,8 +111,8 @@ function CancelModal({
         </div>
 
         <div className="form-group">
-          <label className="form-label">Motivo</label>
-          <textarea
+          <label htmlFor="appointments-2" className="form-label">Motivo</label>
+          <textarea id="appointments-2"
             {...register('reason')}
             rows={3}
             placeholder="Describí el motivo de la cancelación..."
@@ -131,8 +131,8 @@ function DetailModal({ appointment, onClose }: { appointment: AppointmentRespons
   const Field = ({ label, value }: { label: string; value?: string | number | boolean | null }) => (
     value != null && value !== '' ? (
       <div style={{ marginBottom: '0.85rem' }}>
-        <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-muted)', marginBottom: '0.3rem' }}>{label}</div>
-        <div style={{ color: 'var(--color-cream)', fontSize: '0.88rem', lineHeight: 1.5 }}>{String(value)}</div>
+        <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)', marginBottom: '0.3rem' }}>{label}</div>
+        <div style={{ color: 'var(--color-cream)', fontSize: '0.95rem', lineHeight: 1.5 }}>{String(value)}</div>
       </div>
     ) : null
   )
@@ -219,7 +219,6 @@ export default function AppointmentsPage() {
     <AdminLayout>
       <div className="adm-header">
         <div>
-          <div className="adm-header-tag">Gestión</div>
           <h1 className="adm-header-title">Turnos</h1>
         </div>
       </div>
@@ -256,7 +255,7 @@ export default function AppointmentsPage() {
           columns={[
             {
               key: 'date',
-              header: <span onClick={() => handleSort('date')} style={{ cursor: 'pointer' }}>Fecha / Hora <SortIcon col="date" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('date')}>Fecha / Hora <SortIcon col="date" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: a => (
                 <>
                   <div>{a.date}</div>
@@ -266,22 +265,22 @@ export default function AppointmentsPage() {
             },
             {
               key: 'affiliate',
-              header: <span onClick={() => handleSort('affiliateName')} style={{ cursor: 'pointer' }}>Afiliado <SortIcon col="affiliateName" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('affiliateName')}>Afiliado <SortIcon col="affiliateName" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: a => a.affiliateName ?? <span className="td-muted">—</span>,
             },
             {
               key: 'specialist',
-              header: <span onClick={() => handleSort('specialistName')} style={{ cursor: 'pointer' }}>Especialista <SortIcon col="specialistName" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('specialistName')}>Especialista <SortIcon col="specialistName" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: a => a.specialistName ?? <span className="td-muted">—</span>,
             },
             {
               key: 'type',
-              header: <span onClick={() => handleSort('type')} style={{ cursor: 'pointer' }}>Tipo <SortIcon col="type" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('type')}>Tipo <SortIcon col="type" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: a => <span className="td-muted">{TYPE_LABELS[a.type] ?? a.type}</span>,
             },
             {
               key: 'status',
-              header: <span onClick={() => handleSort('status')} style={{ cursor: 'pointer' }}>Estado <SortIcon col="status" sortKey={sortKey} sortDir={sortDir} /></span>,
+              header: <button type="button" className="th-orden" onClick={() => handleSort('status')}>Estado <SortIcon col="status" sortKey={sortKey} sortDir={sortDir} /></button>,
               render: a => <Badge variant={a.status} label={STATUS_LABELS[a.status] ?? a.status} />,
             },
             {

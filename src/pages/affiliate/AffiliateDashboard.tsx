@@ -78,7 +78,6 @@ export default function AffiliateDashboard() {
     <AffiliateLayout>
       {/* HEADER */}
       <div className="aff-header">
-        <div className="aff-header-tag">Panel personal</div>
         <h1 className="aff-header-title">
           Buenos días, {user?.fullName?.split(" ")[0]}
         </h1>
@@ -88,8 +87,8 @@ export default function AffiliateDashboard() {
       {activePenalty && (
         <div
           style={{
-            background: "rgba(239,68,68,0.08)",
-            border: "1px solid rgba(239,68,68,0.25)",
+            background: "var(--color-error-soft)",
+            border: "1px solid var(--color-error-border)",
             padding: "1rem 1.5rem",
             marginBottom: "1.5rem",
             display: "flex",
@@ -100,16 +99,14 @@ export default function AffiliateDashboard() {
           <div>
             <div
               style={{
-                fontSize: "0.7rem",
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
                 color: "var(--color-error-text",
                 marginBottom: "0.3rem",
               }}
             >
               Penalidad activa
             </div>
-            <div style={{ fontSize: "0.88rem", color: "#fca5a5" }}>
+            <div style={{ fontSize: "0.95rem", color: "var(--color-error-text)" }}>
               Tenés una suspensión activa.
               {activePenalty.suspendedUntil && (
                 <>
@@ -127,7 +124,7 @@ export default function AffiliateDashboard() {
       )}
 
       {/* MÉTRICAS */}
-      <div className="dashboard-metrics3"
+      <div className="dashboard-metrics-3"
       >
         {[
           {
@@ -156,9 +153,7 @@ export default function AffiliateDashboard() {
           >
             <div
               style={{
-                fontSize: "0.65rem",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
                 color: "var(--color-muted)",
                 marginBottom: "0.5rem",
               }}
@@ -191,9 +186,7 @@ export default function AffiliateDashboard() {
       >
         <div
           style={{
-            fontSize: "0.65rem",
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
+            fontSize: "0.875rem",
             color: "var(--color-accent)",
           }}
         >
@@ -274,7 +267,7 @@ export default function AffiliateDashboard() {
         </div>
         <div
           style={{
-            fontSize: "0.82rem",
+            fontSize: "0.95rem",
             color: "var(--color-muted)",
             marginBottom: "1.25rem",
           }}

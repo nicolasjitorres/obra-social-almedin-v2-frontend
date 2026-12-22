@@ -5,6 +5,7 @@ import AffiliateLayout from "../../components/layout/AffiliateLayout";
 import { useAuthStore } from "../../store/authStore";
 import api from "../../lib/axios";
 import { DayPicker } from "react-day-picker";
+import { es } from "react-day-picker/locale";
 import "react-day-picker/dist/style.css";
 
 const SPECIALITY_LABELS: Record<string, string> = {
@@ -176,7 +177,7 @@ export default function BookAppointmentPage() {
           </div>
           <div
             style={{
-              fontSize: "0.88rem",
+              fontSize: "0.95rem",
               color: "var(--color-muted)",
               marginBottom: "2rem",
             }}
@@ -221,16 +222,14 @@ export default function BookAppointmentPage() {
               >
                 <span
                   style={{
-                    fontSize: "0.72rem",
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
+                    fontSize: "0.875rem",
                     color: "var(--color-muted)",
                   }}
                 >
                   {f.label}
                 </span>
                 <span
-                  style={{ fontSize: "0.88rem", color: "var(--color-cream)" }}
+                  style={{ fontSize: "0.95rem", color: "var(--color-cream)" }}
                 >
                   {f.value}
                 </span>
@@ -273,7 +272,6 @@ export default function BookAppointmentPage() {
   return (
     <AffiliateLayout>
       <div className="aff-header">
-        <div className="aff-header-tag">Nueva reserva</div>
         <h1 className="aff-header-title">Reservar turno</h1>
       </div>
 
@@ -322,9 +320,7 @@ export default function BookAppointmentPage() {
             <div>
               <div
                 style={{
-                  fontSize: "0.65rem",
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
                   color: "var(--color-muted)",
                   marginBottom: "1rem",
                 }}
@@ -345,11 +341,7 @@ export default function BookAppointmentPage() {
                       className="specialist-card-address"
                       style={{ marginTop: "0.5rem" }}
                     >
-                      {
-                        specialists.filter((s: any) => s.speciality === sp)
-                          .length
-                      }{" "}
-                      especialista(s)
+                      {((n) => `${n} ${n === 1 ? "especialista" : "especialistas"}`)(specialists.filter((s: any) => s.speciality === sp).length)}
                     </div>
                   </div>
                 ))}
@@ -375,7 +367,7 @@ export default function BookAppointmentPage() {
                   ← Especialidades
                 </button>
                 <span
-                  style={{ fontSize: "0.82rem", color: "var(--color-accent)" }}
+                  style={{ fontSize: "0.95rem", color: "var(--color-accent)" }}
                 >
                   {SPECIALITY_LABELS[specialitySelected] ?? specialitySelected}
                 </span>
@@ -451,9 +443,7 @@ export default function BookAppointmentPage() {
             <div>
               <div
                 style={{
-                  fontSize: "0.65rem",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
                   color: "var(--color-accent)",
                   marginBottom: "0.2rem",
                 }}
@@ -464,7 +454,7 @@ export default function BookAppointmentPage() {
                 Dr/a. {selectedSpecialist.firstName}{" "}
                 {selectedSpecialist.lastName}
               </div>
-              <div style={{ fontSize: "0.75rem", color: "var(--color-muted)" }}>
+              <div style={{ fontSize: "0.875rem", color: "var(--color-muted)" }}>
                 {SPECIALITY_LABELS[selectedSpecialist.speciality] ??
                   selectedSpecialist.speciality}
               </div>
@@ -487,9 +477,7 @@ export default function BookAppointmentPage() {
             <label
               style={{
                 display: "block",
-                fontSize: "0.65rem",
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
                 color: "var(--color-muted)",
                 marginBottom: "0.75rem",
                 width: "100%",
@@ -498,6 +486,7 @@ export default function BookAppointmentPage() {
               Seleccioná una fecha
             </label>
               <DayPicker
+                    locale={es}
                 mode="single"
                 selected={
                   selectedDate
@@ -532,9 +521,7 @@ export default function BookAppointmentPage() {
             <div>
               <div
                 style={{
-                  fontSize: "0.65rem",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
                   color: "var(--color-muted)",
                   marginBottom: "0.75rem",
                 }}
@@ -577,9 +564,7 @@ export default function BookAppointmentPage() {
               <label
                 style={{
                   display: "block",
-                  fontSize: "0.65rem",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
+                  fontSize: "0.875rem",
                   color: "var(--color-muted)",
                   marginBottom: "0.6rem",
                 }}
@@ -626,9 +611,7 @@ export default function BookAppointmentPage() {
           >
             <div
               style={{
-                fontSize: "0.65rem",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
+                fontSize: "0.875rem",
                 color: "var(--color-accent)",
                 marginBottom: "1rem",
               }}
@@ -680,9 +663,7 @@ export default function BookAppointmentPage() {
               >
                 <span
                   style={{
-                    fontSize: "0.72rem",
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
+                    fontSize: "0.875rem",
                     color: "var(--color-muted)",
                   }}
                 >
@@ -690,7 +671,7 @@ export default function BookAppointmentPage() {
                 </span>
                 <span
                   style={{
-                    fontSize: "0.88rem",
+                    fontSize: "0.95rem",
                     color: "var(--color-cream)",
                     textAlign: "right",
                     maxWidth: "60%",
@@ -704,7 +685,7 @@ export default function BookAppointmentPage() {
 
           <div
             style={{
-              fontSize: "0.78rem",
+              fontSize: "0.875rem",
               color: "var(--color-muted)",
               marginBottom: "1.5rem",
               lineHeight: 1.6,
@@ -721,7 +702,7 @@ export default function BookAppointmentPage() {
                 border: "1px solid var(--color-error-border)",
                 padding: "0.75rem 1rem",
                 marginBottom: "1rem",
-                fontSize: "0.8rem",
+                fontSize: "0.95rem",
                 color: "var(--color-error-text)",
               }}
             >

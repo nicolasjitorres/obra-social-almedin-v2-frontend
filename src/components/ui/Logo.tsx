@@ -44,7 +44,6 @@ export default function Logo({ size = 'md', onClick }: LogoProps) {
         fontSize: size === 'sm' ? '1rem' : size === 'md' ? '1.2rem' : '1.5rem',
         fontWeight: 500,
         color: 'var(--color-cream)',
-        letterSpacing: '0.02em',
         lineHeight: 1,
       }}>
         Almedin

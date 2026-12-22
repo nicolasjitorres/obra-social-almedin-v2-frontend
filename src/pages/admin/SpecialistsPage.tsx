@@ -139,8 +139,8 @@ function SpecialistForm({
       <form id="specialist-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">Nombre</label>
-            <input
+            <label htmlFor="specialists-1" className="form-label">Nombre</label>
+            <input id="specialists-1"
               {...register("firstName")}
               className={`form-input ${errors.firstName ? "err" : ""}`}
             />
@@ -149,8 +149,8 @@ function SpecialistForm({
             )}
           </div>
           <div className="form-group">
-            <label className="form-label">Apellido</label>
-            <input
+            <label htmlFor="specialists-2" className="form-label">Apellido</label>
+            <input id="specialists-2"
               {...register("lastName")}
               className={`form-input ${errors.lastName ? "err" : ""}`}
             />
@@ -162,16 +162,16 @@ function SpecialistForm({
 
         <div className="form-row">
           <div className="form-group">
-            <label className="form-label">DNI</label>
-            <input
+            <label htmlFor="specialists-3" className="form-label">DNI</label>
+            <input id="specialists-3"
               {...register("dni")}
               className={`form-input ${errors.dni ? "err" : ""}`}
             />
             {errors.dni && <p className="form-error">{errors.dni.message}</p>}
           </div>
           <div className="form-group">
-            <label className="form-label">Especialidad</label>
-            <select
+            <label htmlFor="specialists-4" className="form-label">Especialidad</label>
+            <select id="specialists-4"
               {...register("speciality")}
               className={`form-select ${errors.speciality ? "err" : ""}`}
             >
@@ -189,8 +189,8 @@ function SpecialistForm({
         </div>
 
         <div className="form-group">
-          <label className="form-label">Email</label>
-          <input
+          <label htmlFor="specialists-5" className="form-label">Email</label>
+          <input id="specialists-5"
             {...register("email")}
             type="email"
             className={`form-input ${errors.email ? "err" : ""}`}
@@ -199,8 +199,8 @@ function SpecialistForm({
         </div>
 
         <div className="form-group">
-          <label className="form-label">Dirección</label>
-          <input
+          <label htmlFor="specialists-6" className="form-label">Dirección</label>
+          <input id="specialists-6"
             {...register("address")}
             className="form-input"
             placeholder="Av. Corrientes 1234, Buenos Aires"
@@ -208,10 +208,10 @@ function SpecialistForm({
         </div>
 
         <div className="form-group">
-          <label className="form-label">
+          <label htmlFor="specialists-7" className="form-label">
             {isEdit ? "Nueva contraseña (opcional)" : "Contraseña"}
           </label>
-          <input
+          <input id="specialists-7"
             {...register("password")}
             type="password"
             placeholder={isEdit ? "Dejar vacío para no cambiar" : "••••••••"}
@@ -310,7 +310,6 @@ export default function SpecialistsPage() {
     <AdminLayout>
       <div className="adm-header">
         <div>
-          <div className="adm-header-tag">Gestión</div>
           <h1 className="adm-header-title">Especialistas</h1>
         </div>
         <button className="btn-primary" onClick={openCreate}>
@@ -333,8 +332,9 @@ export default function SpecialistsPage() {
               placeholder="Buscar por nombre, DNI o email..."
             />
             <select
+              aria-label="Filtrar por especialidad"
               className="form-select"
-              style={{ width: 180 }}
+              style={{ width: 240 }}
               value={specialityFilter}
               onChange={(e) => {
                 setSpecialityFilter(e.target.value);

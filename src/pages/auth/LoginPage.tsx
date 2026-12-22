@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,10 +8,13 @@ import api from "../../lib/axios";
 import type { AuthResponse } from "../../types";
 import ThemeToggle from "../../components/ui/ThemeToggle";
 import Logo from "../../components/ui/Logo";
+import ServerStatus from "../../components/ui/ServerStatus";
+import { CUENTAS_DEMO } from "../../lib/demo";
+import { useServer } from "../../lib/server";
 
 const schema = z.object({
-  email: z.string().email("Email inválido"),
-  password: z.string().min(1, "Contraseña requerida"),
+  email: z.string().email("Escribí un email válido"),
+  password: z.string().min(1, "Escribí tu contraseña"),
 });
 type FormData = z.infer<typeof schema>;
 
@@ -21,6 +24,7 @@ export default function LoginPage() {
   const setAuth = useAuthStore((s) => s.setAuth);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const server = useServer();
 
   useEffect(() => {
     if (token && user) {
@@ -49,108 +53,49 @@ export default function LoginPage() {
       else if (role === "AFFILIATE") navigate("/affiliate/dashboard");
       else navigate("/specialist/dashboard");
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al iniciar sesión");
+      setError(err.response?.data?.message || "No se pudo iniciar sesión. Revisá tu conexión y probá de nuevo.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <>
-      <div
-        style={{
-          position: "fixed",
-          top: "1.5rem",
-          right: "1.5rem",
-          zIndex: 100,
-        }}
-      >
+    <div className="login">
+      <header>
+        <Logo size="md" onClick={() => navigate("/")} />
         <ThemeToggle />
-      </div>
-      <div className="login-root">
-        {/* LEFT */}
-        <div className="login-left">
-          <div className="login-left-grid" />
-          <div className="login-left-orb" />
-          <Logo size="sm" onClick={() => navigate("/")} />
-          <div className="login-left-content">
-            <div className="login-left-tag">Acceso al sistema</div>
-            <h2 className="login-left-title">
-              Bienvenido de
-              <br />
-              vuelta al <em>sistema</em>
-            </h2>
-            <p className="login-left-desc">
-              Gestioná turnos, especialistas y afiliados desde un único lugar.
-              Seguro, rápido y siempre disponible.
-            </p>
-            <div className="login-left-badges">
-              <span className="login-badge">Seguridad JWT</span>
-              <span className="login-badge">Rate limiting</span>
-              <span className="login-badge">Acceso por roles</span>
-            </div>
-          </div>
-
-          <div className="login-left-footer">
-            <span>Obra Social Almedin © 2026</span>
-          </div>
-        </div>
-
-        {/* RIGHT */}
-        <div className="login-right">
-          <div className="login-form-wrapper">
-            <h1 className="login-form-title">Iniciar sesión</h1>
-            <p className="login-form-sub">
-              Ingresá tus credenciales para continuar
-            </p>
-
-            {error && <div className="login-error-box">{error}</div>}
-
-            <form onSubmit={handleSubmit(onSubmit)} noValidate>
-              <div className="form-group">
-                <label className="form-label">Email</label>
-                <input
-                  {...register("email")}
-                  type="email"
-                  placeholder="usuario@ejemplo.com"
-                  className={`form-input ${errors.email ? "err" : ""}`}
-                  autoComplete="email"
-                />
-                {errors.email && (
-                  <p className="form-error">{errors.email.message}</p>
-                )}
-              </div>
-              <div className="form-group">
-                <label className="form-label">Contraseña</label>
-                <input
-                  {...register("password")}
-                  type="password"
-                  placeholder="••••••••"
-                  className={`form-input ${errors.password ? "err" : ""}`}
-                  autoComplete="current-password"
-                />
-                {errors.password && (
-                  <p className="form-error">{errors.password.message}</p>
-                )}
-              </div>
-              <button type="submit" className="login-submit" disabled={loading}>
-                {loading ? (
-                  <>
-                    <div className="spinner" /> Verificando...
-                  </>
-                ) : (
-                  "Acceder al sistema"
-                )}
-              </button>
-            </form>
-
-            <div className="login-divider" />
-            <button className="login-back" onClick={() => navigate("/")}>
-              ← Volver al inicio
+      </header>
+      <main>
+        <section className="login-demo">
+          <h2>Entrar con una cuenta de prueba</h2>
+          <p>Los datos son ficticios y cualquiera puede cambiarlos.</p>
+          {CUENTAS_DEMO.map((c) => (
+            <button key={c.rol} type="button" className="btn-secondary" disabled={loading || server !== "listo"} onClick={() => onSubmit(c)}>
+              Entrar como {c.rol.toLowerCase()}
             </button>
-          </div>
-        </div>
-      </div>
-    </>
+          ))}
+          <ServerStatus state={server} />
+        </section>
+
+        <section>
+          <h1>Iniciar sesión</h1>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate>
+            <div className="form-group">
+              <label className="form-label" htmlFor="email">Email</label>
+              <input {...register("email")} id="email" type="email" className={`form-input ${errors.email ? "err" : ""}`} autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} />
+              {errors.email && <p className="form-error" id="email-error">{errors.email.message}</p>}
+            </div>
+            <div className="form-group">
+              <label className="form-label" htmlFor="password">Contraseña</label>
+              <input {...register("password")} id="password" type="password" className={`form-input ${errors.password ? "err" : ""}`} autoComplete="current-password" aria-invalid={!!errors.password} aria-describedby={errors.password ? "password-error" : undefined} />
+              {errors.password && <p className="form-error" id="password-error">{errors.password.message}</p>}
+            </div>
+            <button type="submit" className="btn-primary" disabled={loading}>{loading ? "Ingresando…" : "Ingresar"}</button>
+            <p className="login-error" role="alert">{error}</p>
+          </form>
+          <Link to="/">Volver al inicio</Link>
+        </section>
+      </main>
+    </div>
   );
 }

@@ -15,7 +15,7 @@ interface TableProps<T> {
 
 export default function Table<T>({ columns, data, isLoading, rowKey }: TableProps<T>) {
   return (
-    <div className="adm-table-wrap">
+    <div className="adm-table-wrap" tabIndex={0} role="region" aria-label="Tabla de resultados">
       <table>
         <thead>
           <tr>

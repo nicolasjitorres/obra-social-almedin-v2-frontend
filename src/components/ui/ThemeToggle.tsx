@@ -1,4 +1,5 @@
 import { useTheme } from '../../hooks/useTheme'
+import Icon from './Icon'
 
 export default function ThemeToggle() {
   const { theme, toggle } = useTheme()
@@ -6,13 +7,14 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      title={theme === 'light' ? 'Modo oscuro' : 'Modo claro'}
+      aria-label={theme === 'light' ? 'Usar modo oscuro' : 'Usar modo claro'}
       style={{
         background: 'none',
         border: '1px solid var(--color-border)',
         color: 'var(--color-muted)',
-        width: 34,
-        height: 34,
+        width: 44,
+        height: 44,
+        borderRadius: 'var(--radio)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -22,7 +24,7 @@ export default function ThemeToggle() {
         flexShrink: 0,
       }}
     >
-      {theme === 'light' ? '☽' : '○'}
+      <Icon name={theme === 'light' ? 'luna' : 'sol'} />
     </button>
   )
 }

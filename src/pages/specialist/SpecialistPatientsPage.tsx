@@ -79,7 +79,6 @@ export default function SpecialistPatientsPage() {
   return (
     <SpecialistLayout>
       <div className="aff-header">
-        <div className="aff-header-tag">Seguimiento</div>
         <h1 className="aff-header-title">Mis pacientes</h1>
       </div>
 
@@ -117,16 +116,16 @@ export default function SpecialistPatientsPage() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div>
-                    <div style={{ fontSize: '0.88rem', color: 'var(--color-cream)', fontWeight: 500, marginBottom: '0.25rem' }}>
+                    <div style={{ fontSize: '0.95rem', color: 'var(--color-cream)', fontWeight: 500, marginBottom: '0.25rem' }}>
                       {p.affiliateName}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)' }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)' }}>
                       {p.totalVisits} visita{p.totalVisits !== 1 ? 's' : ''} · {p.completedVisits} completada{p.completedVisits !== 1 ? 's' : ''}
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)' }}>Última visita</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--color-cream)' }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)' }}>Última visita</div>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-cream)' }}>
                       {day} {MONTHS[parseInt(month)-1]} {year}
                     </div>
                   </div>
@@ -146,7 +145,7 @@ export default function SpecialistPatientsPage() {
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             }}>
               <div>
-                <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: '0.3rem' }}>
+                <div style={{ fontSize: '0.875rem', color: 'var(--color-accent)', marginBottom: '0.3rem' }}>
                   Ficha del paciente
                 </div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--color-cream)' }}>
@@ -161,7 +160,7 @@ export default function SpecialistPatientsPage() {
                 ].map(s => (
                   <div key={s.label}>
                     <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--color-cream)' }}>{s.value}</div>
-                    <div style={{ fontSize: '0.65rem', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{s.label}</div>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)', }}>{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -183,11 +182,10 @@ export default function SpecialistPatientsPage() {
                     border: 'none',
                     borderBottom: `2px solid ${detailTab === tab.key ? 'var(--color-accent)' : 'transparent'}`,
                     color: detailTab === tab.key ? 'var(--color-accent)' : 'var(--color-muted)',
-                    fontSize: '0.78rem',
+                    fontSize: '0.875rem',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                     fontFamily: 'var(--font-body)',
-                    letterSpacing: '0.05em',
                   }}
                 >
                   {tab.label}
@@ -230,12 +228,12 @@ export default function SpecialistPatientsPage() {
                 return (
                   <div key={a.id} style={{ background: 'var(--color-bg-soft)', border: '1px solid var(--color-border)', padding: '1.25rem', marginBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)' }}>
+                      <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)' }}>
                         {day} {MONTHS[parseInt(month)-1]} {year} · {TYPE_OPTIONS[a.type] ?? a.type}
                       </div>
                       <Badge variant={a.status} label={STATUS_LABELS[a.status] ?? a.status} />
                     </div>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--color-cream)', lineHeight: 1.6 }}>
+                    <p style={{ fontSize: '0.95rem', color: 'var(--color-cream)', lineHeight: 1.6 }}>
                       {a.clinicalNotes}
                     </p>
                   </div>
@@ -251,10 +249,10 @@ export default function SpecialistPatientsPage() {
                 const [year, month, day] = a.date.split('-')
                 return (
                   <div key={a.id} style={{ background: 'var(--color-bg-soft)', border: '1px solid var(--color-border)', padding: '1.25rem', marginBottom: '0.75rem' }}>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)', marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)', marginBottom: '0.75rem' }}>
                       {day} {MONTHS[parseInt(month)-1]} {year} · {TYPE_OPTIONS[a.type] ?? a.type}
                     </div>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--color-cream)', lineHeight: 1.6 }}>
+                    <p style={{ fontSize: '0.95rem', color: 'var(--color-cream)', lineHeight: 1.6 }}>
                       {a.prescription}
                     </p>
                   </div>

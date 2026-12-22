@@ -40,7 +40,6 @@ export default function SpecialistDashboard() {
   return (
     <SpecialistLayout>
       <div className="aff-header">
-        <div className="aff-header-tag">Panel del especialista</div>
         <h1 className="aff-header-title">
           Buenos días, Dr/a. {user?.fullName?.split(' ')[0]}
         </h1>

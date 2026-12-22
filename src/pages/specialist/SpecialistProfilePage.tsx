@@ -82,7 +82,6 @@ export default function SpecialistProfilePage() {
   return (
     <SpecialistLayout>
       <div className="aff-header">
-        <div className="aff-header-tag">Cuenta</div>
         <h1 className="aff-header-title">Mi perfil</h1>
       </div>
 
@@ -96,14 +95,14 @@ export default function SpecialistProfilePage() {
           }}>
             <div style={{ fontSize: '1.4rem' }}>🩺</div>
             <div>
-              <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: '0.2rem' }}>
+              <div style={{ fontSize: '0.875rem', color: 'var(--color-accent)', marginBottom: '0.2rem' }}>
                 Especialidad
               </div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--color-cream)', fontFamily: 'var(--font-display)' }}>
+              <div style={{ fontSize: '1rem', color: 'var(--color-cream)', fontFamily: 'var(--font-display)' }}>
                 {SPECIALITY_LABELS[profile.speciality] ?? profile.speciality}
               </div>
             </div>
-            <div style={{ marginLeft: 'auto', fontSize: '0.72rem', color: 'var(--color-muted)' }}>
+            <div style={{ marginLeft: 'auto', fontSize: '0.875rem', color: 'var(--color-muted)' }}>
               DNI {profile.dni}
             </div>
           </div>
@@ -116,7 +115,7 @@ export default function SpecialistProfilePage() {
               padding: '0.75rem 1.25rem', background: 'none', border: 'none',
               borderBottom: `2px solid ${activeTab === tab.key ? 'var(--color-accent)' : 'transparent'}`,
               color: activeTab === tab.key ? 'var(--color-accent)' : 'var(--color-muted)',
-              fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'var(--font-body)',
+              fontSize: '0.875rem', cursor: 'pointer', fontFamily: 'var(--font-body)',
             }}>
               {tab.label}
             </button>
@@ -128,24 +127,24 @@ export default function SpecialistProfilePage() {
           <form onSubmit={profileForm.handleSubmit(d => profileMutation.mutate(d))} noValidate>
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">Nombre</label>
-                <input {...profileForm.register('firstName')} className={`form-input ${profileForm.formState.errors.firstName ? 'err' : ''}`} />
+                <label htmlFor="specialist-profile-1" className="form-label">Nombre</label>
+                <input id="specialist-profile-1" {...profileForm.register('firstName')} className={`form-input ${profileForm.formState.errors.firstName ? 'err' : ''}`} />
                 {profileForm.formState.errors.firstName && <p className="form-error">{profileForm.formState.errors.firstName.message}</p>}
               </div>
               <div className="form-group">
-                <label className="form-label">Apellido</label>
-                <input {...profileForm.register('lastName')} className={`form-input ${profileForm.formState.errors.lastName ? 'err' : ''}`} />
+                <label htmlFor="specialist-profile-2" className="form-label">Apellido</label>
+                <input id="specialist-profile-2" {...profileForm.register('lastName')} className={`form-input ${profileForm.formState.errors.lastName ? 'err' : ''}`} />
                 {profileForm.formState.errors.lastName && <p className="form-error">{profileForm.formState.errors.lastName.message}</p>}
               </div>
             </div>
             <div className="form-group">
-              <label className="form-label">Email</label>
-              <input {...profileForm.register('email')} type="email" className={`form-input ${profileForm.formState.errors.email ? 'err' : ''}`} />
+              <label htmlFor="specialist-profile-3" className="form-label">Email</label>
+              <input id="specialist-profile-3" {...profileForm.register('email')} type="email" className={`form-input ${profileForm.formState.errors.email ? 'err' : ''}`} />
               {profileForm.formState.errors.email && <p className="form-error">{profileForm.formState.errors.email.message}</p>}
             </div>
             <div className="form-group">
-              <label className="form-label">Dirección</label>
-              <input {...profileForm.register('address')} className="form-input" placeholder="Av. Corrientes 1234, Buenos Aires" />
+              <label htmlFor="specialist-profile-4" className="form-label">Dirección</label>
+              <input id="specialist-profile-4" {...profileForm.register('address')} className="form-input" placeholder="Av. Corrientes 1234, Buenos Aires" />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
               <button type="submit" className="btn-primary" disabled={profileMutation.isPending || isLoading}>
@@ -159,18 +158,18 @@ export default function SpecialistProfilePage() {
         {activeTab === 'password' && (
           <form onSubmit={passwordForm.handleSubmit(d => passwordMutation.mutate(d))} noValidate>
             <div className="form-group">
-              <label className="form-label">Contraseña actual</label>
-              <input {...passwordForm.register('currentPassword')} type="password" placeholder="••••••••" className={`form-input ${passwordForm.formState.errors.currentPassword ? 'err' : ''}`} autoComplete="current-password" />
+              <label htmlFor="specialist-profile-5" className="form-label">Contraseña actual</label>
+              <input id="specialist-profile-5" {...passwordForm.register('currentPassword')} type="password" placeholder="••••••••" className={`form-input ${passwordForm.formState.errors.currentPassword ? 'err' : ''}`} autoComplete="current-password" />
               {passwordForm.formState.errors.currentPassword && <p className="form-error">{passwordForm.formState.errors.currentPassword.message}</p>}
             </div>
             <div className="form-group">
-              <label className="form-label">Nueva contraseña</label>
-              <input {...passwordForm.register('newPassword')} type="password" placeholder="Mínimo 6 caracteres" className={`form-input ${passwordForm.formState.errors.newPassword ? 'err' : ''}`} autoComplete="new-password" />
+              <label htmlFor="specialist-profile-6" className="form-label">Nueva contraseña</label>
+              <input id="specialist-profile-6" {...passwordForm.register('newPassword')} type="password" placeholder="Mínimo 6 caracteres" className={`form-input ${passwordForm.formState.errors.newPassword ? 'err' : ''}`} autoComplete="new-password" />
               {passwordForm.formState.errors.newPassword && <p className="form-error">{passwordForm.formState.errors.newPassword.message}</p>}
             </div>
             <div className="form-group">
-              <label className="form-label">Confirmar contraseña</label>
-              <input {...passwordForm.register('confirmPassword')} type="password" placeholder="Repetí la nueva contraseña" className={`form-input ${passwordForm.formState.errors.confirmPassword ? 'err' : ''}`} autoComplete="new-password" />
+              <label htmlFor="specialist-profile-7" className="form-label">Confirmar contraseña</label>
+              <input id="specialist-profile-7" {...passwordForm.register('confirmPassword')} type="password" placeholder="Repetí la nueva contraseña" className={`form-input ${passwordForm.formState.errors.confirmPassword ? 'err' : ''}`} autoComplete="new-password" />
               {passwordForm.formState.errors.confirmPassword && <p className="form-error">{passwordForm.formState.errors.confirmPassword.message}</p>}
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>

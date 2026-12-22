@@ -119,8 +119,7 @@ export default function AdminDashboard() {
     <AdminLayout>
       <div className="adm-header">
         <div>
-          <div className="adm-header-tag">Panel de control</div>
-          <h1 className="adm-header-title">Dashboard</h1>
+          <h1 className="adm-header-title">Inicio</h1>
         </div>
       </div>
 
@@ -164,11 +163,11 @@ export default function AdminDashboard() {
             {stats?.pendingAppointments ?? "—"}
           </div>
           <div className="metric-sub">
-            <span style={{ color: "#22c55e" }}>
+            <span style={{ color: "var(--color-success-text)" }}>
               {stats?.completedAppointments ?? 0} completados
             </span>
             {" · "}
-            <span style={{ color: "#ef4444" }}>
+            <span style={{ color: "var(--color-error-text)" }}>
               {stats?.cancelledAppointments ?? 0} cancelados
             </span>
           </div>
