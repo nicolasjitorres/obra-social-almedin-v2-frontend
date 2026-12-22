@@ -2,7 +2,7 @@
 
 SPA completa para un sistema de gestión de obra social médica, desarrollada con **React 18 + TypeScript + Vite**. Implementa tres portales diferenciados por rol (Administrador, Afiliado, Especialista) con sistema de diseño propio, modo oscuro/claro, y notificaciones en tiempo real vía SSE.
 
-[![Demo](https://img.shields.io/badge/Demo-Live-brightgreen?logo=vercel)](https://obra-social-almedin-v2-frontend.vercel.app)
+[![Demo](https://img.shields.io/badge/Demo-Live-brightgreen?logo=vercel)](https://almedin.nicolastorres.dev)
 [![Backend](https://img.shields.io/badge/API-Swagger-85EA2D?logo=swagger&logoColor=black)](https://obra-social-almedin-v2-backend-latest.onrender.com/q/swagger-ui)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -31,7 +31,7 @@ SPA completa para un sistema de gestión de obra social médica, desarrollada co
 
 ## 🌐 Demo
 
-**[→ Ver demo en vivo](https://obra-social-almedin-v2-frontend.vercel.app)**
+**[→ Ver demo en vivo](https://almedin.nicolastorres.dev)**
 
 Credenciales de prueba:
 
